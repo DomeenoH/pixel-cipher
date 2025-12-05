@@ -143,7 +143,7 @@ const loadScript = (src) => {
 // -----------------------------------------------------------------------------
 
 const GlassButton = ({ children, onClick, disabled, active, variant = 'normal', className = '', icon: Icon, title }) => {
-    const base = "h-11 px-5 rounded-xl font-medium text-sm transition-all duration-300 flex items-center gap-2 select-none backdrop-blur-md border outline-none focus:ring-0 whitespace-nowrap";
+    const base = "h-11 px-3 sm:px-5 rounded-xl font-medium text-sm transition-all duration-300 flex items-center justify-center gap-2 select-none backdrop-blur-md border outline-none focus:ring-0 whitespace-nowrap";
     const variants = {
         normal: "bg-zinc-800/60 border-zinc-700/50 text-zinc-300 hover:bg-zinc-700/80 hover:text-white hover:border-zinc-500 hover:shadow-lg",
         primary: "bg-yellow-500/10 border-yellow-500/30 text-yellow-400 hover:bg-yellow-500/20 hover:border-yellow-500 shadow-[0_0_15px_-3px_rgba(234,179,8,0.2)]",
@@ -498,7 +498,7 @@ export default function App() {
             )}
 
             {/* Header */}
-            <header className="h-16 border-b border-zinc-800/50 bg-zinc-900/30 flex items-center justify-between px-6 shrink-0 z-20 backdrop-blur-md">
+            <header className="h-16 border-b border-zinc-800/50 bg-zinc-900/30 flex items-center justify-between px-4 sm:px-6 shrink-0 z-20 backdrop-blur-md">
                 <div className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-yellow-500 to-amber-600 flex items-center justify-center shadow-lg shadow-yellow-900/20">
                         <Zap size={18} className="text-white" fill="currentColor" />
@@ -540,7 +540,7 @@ export default function App() {
             </header>
 
             {/* Main Area */}
-            <main className="flex-1 relative flex flex-col items-center justify-center p-6 min-h-0 z-10">
+            <main className="flex-1 relative flex flex-col items-center justify-center p-4 sm:p-6 min-h-0 z-10">
                 <div className="absolute inset-0 opacity-[0.03]" style={{ backgroundImage: 'linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
 
                 <div className="relative w-full h-full max-w-6xl flex flex-col items-center justify-center">
@@ -601,35 +601,37 @@ export default function App() {
             {/* Control Bar */}
             {urls.current && (
                 <div
-                    className="fixed left-0 right-0 flex justify-center z-40 transition-all duration-300 ease-out pointer-events-none"
-                    style={{ bottom: consoleOpen ? '290px' : '60px' }}
+                    className="fixed left-0 right-0 flex justify-center z-40 transition-all duration-300 ease-out pointer-events-none px-4 sm:px-0"
+                    style={{ bottom: consoleOpen ? '290px' : '24px' }}
                 >
-                    <div className="bg-zinc-900/90 backdrop-blur-xl border border-zinc-800 rounded-2xl p-2 px-3 flex items-center gap-3 shadow-2xl pointer-events-auto">
+                    <div className="bg-zinc-900/90 backdrop-blur-xl border border-zinc-800 rounded-2xl p-2 sm:px-3 flex flex-col sm:flex-row items-stretch sm:items-center gap-2 sm:gap-3 shadow-2xl pointer-events-auto w-full sm:w-auto max-w-md sm:max-w-none">
 
-                        <GlassButton
-                            onClick={() => runProcess('encrypt')}
-                            disabled={isProcessing}
-                            variant="primary"
-                            className="min-w-[130px]"
-                            icon={isProcessing ? Cpu : Lock}
-                        >
-                            {isProcessing ? `${Math.round(progress)}%` : TEXTS.btnEncrypt}
-                        </GlassButton>
+                        <div className="grid grid-cols-2 gap-2 sm:flex sm:gap-3">
+                            <GlassButton
+                                onClick={() => runProcess('encrypt')}
+                                disabled={isProcessing}
+                                variant="primary"
+                                className="w-full sm:w-auto sm:min-w-[130px]"
+                                icon={isProcessing ? Cpu : Lock}
+                            >
+                                {isProcessing ? `${Math.round(progress)}%` : TEXTS.btnEncrypt}
+                            </GlassButton>
 
-                        <GlassButton
-                            onClick={() => runProcess('decrypt')}
-                            disabled={isProcessing}
-                            variant="normal"
-                            className="min-w-[130px]"
-                            icon={Unlock}
-                        >
-                            {TEXTS.btnDecrypt}
-                        </GlassButton>
+                            <GlassButton
+                                onClick={() => runProcess('decrypt')}
+                                disabled={isProcessing}
+                                variant="normal"
+                                className="w-full sm:w-auto sm:min-w-[130px]"
+                                icon={Unlock}
+                            >
+                                {TEXTS.btnDecrypt}
+                            </GlassButton>
+                        </div>
 
-                        <div className="w-px h-8 bg-zinc-800" />
+                        <div className="hidden sm:block w-px h-8 bg-zinc-800" />
 
                         <a href={urls.current} download={`obfuscated_${Date.now()}.${meta?.realType?.includes('GIF') ? 'gif' : 'png'}`} className="flex">
-                            <GlassButton icon={Download} variant="ghost" className="px-3 hover:bg-zinc-800">
+                            <GlassButton icon={Download} variant="ghost" className="w-full sm:w-auto px-3 hover:bg-zinc-800 justify-center">
                                 {TEXTS.btnSave}
                             </GlassButton>
                         </a>
